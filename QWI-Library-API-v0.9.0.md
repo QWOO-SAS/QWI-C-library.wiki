@@ -46,7 +46,7 @@ The instance used to encode or decode shall be initialized with zeros before the
 # 2 Encoder functions
 ## 2.1 qwi_setOptionalSection(QWI_ELEMENT *element, char *id, uint8_t isElement, uint32_t length, uint8_t *In, uint8_t *Out, uint32_t *error)
 
-Purpose
-Writes a file or element optional section to the output buffer
-Returns
-Returns the total length in bytes of written data
+**Purpose**  
+Writes a file or element optional section to the output buffer  
+**Returns**  
+Returns the total length in bytes of written data  
