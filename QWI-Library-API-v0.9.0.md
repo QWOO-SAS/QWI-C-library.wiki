@@ -40,4 +40,13 @@ The QWI_FILE structure is updated along the encoding process to build the file h
 |dQc|uint16_t[10][4]|Dequantizers for LH, HL, HH, COR of each layer of the alpha plane|
 |colors|uint16_t|Number of colors when indexed|
 |palette|uint32_t[1024]|Conversion palette when indexed|
- 
+
+QWI_ELEMENT structure is used and updated along the element encoding/decoding process. 
+The instance used to encode or decode shall be initialized with zeros before the process starts.
+# 2 Encoder functions
+## 2.1 qwi_setOptionalSection(QWI_ELEMENT *element, char *id, uint8_t isElement, uint32_t length, uint8_t *In, uint8_t *Out, uint32_t *error)
+
+Purpose
+Writes a file or element optional section to the output buffer
+Returns
+Returns the total length in bytes of written data
