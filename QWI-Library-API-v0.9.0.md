@@ -48,25 +48,31 @@ The instance used to encode or decode shall be initialized with zeros before the
 
 **Purpose**  
 Writes a file or element optional section to the output buffer  
+  
 **Returns**  
 Returns the total length in bytes of written data  
+  
 **Usage**  
 This function may be called before the beginning of the encoding process to write one or several File Optional section(s), and one or several times before each element encoding to write Element Optional section(s). No Optional section is mandatory to extract the image data. However, they may give important information on how to render the file. This is especially true for scripted animations (type 2) or documents (type 4).  
+  
 **parameters**  
-```C
-QWI_ELEMENT *element : (inout) A pointer on a QWI_ELEMENT data structure  
-char *id : (in) A pointer on a 3 characters string defining the section type  
-uint8_t isElement : (in) 0 when writing a file optional section, 1 when element  
-uint32_t length : (in) length of the data to be written  
-uint8_t *In : (in) A pointer on the data to write  
-uint8_t *Out : (out) A pointer on the buffer to write to  
-uint32_t *error : (out) Address of an error code to be set
-```
+QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+char ***id** : (in) A pointer on a 3 characters string defining the section type  
+uint8_t **isElement** : (in) 0 when writing a file optional section, 1 when element  
+uint32_t **length** : (in) length of the data to be written  
+uint8_t ***In** : (in) A pointer on the data to write  
+uint8_t ***Out** : (out) A pointer on the buffer to write to  
+uint32_t ***error** : (out) Address of an error code to be set
 ## 2.2 qwi_setElement
-**Purpose**  
+**Purpose**   
 Sets a QWI_ELEMENT data structure, so it can be used to encode an element.  
+  
 **Returns**  
 Nothing.  
+  
+**Usage**  
+This function shall be called once before each element encoding.  
+  
 **Parameters**  
 QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
 uint16_t **width** : (in) Element width in pixels  
@@ -82,6 +88,4 @@ uint8_t **Qalpha** : (in) Quality parameter for the alpha channel encoding
 uint8_t **maxlayer** : (in) Requested top layer (-1 for auto, or 0 to 9)  
 uint8_t **predmode** : (in) Prediction mode  
 uint8_t **resiliency** : (in) Stream resiliency level to packet loss (0=none, to 2)  
-uint16_t **duration** : (in) Duration when element is a frame of an animation  
-**Usage**  
-This function shall be called once before each element encoding.  
+uint16_t **duration** : (in) Duration when element is a frame of an animation
