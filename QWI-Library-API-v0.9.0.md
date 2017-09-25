@@ -50,11 +50,11 @@ The instance used to encode or decode shall be initialized with zeros before the
 Writes a file or element optional section to the output buffer  
 **Returns**  
 Returns the total length in bytes of written data  
-**parameters
-QWI_ELEMENT *element : (inout) A pointer on a QWI_ELEMENT data structure  
-char *id : (in) A pointer on a 3 characters string defining the section type  
-uint8_t isElement : (in) 0 when writing a file optional section, 1 when element  
-uint32_t length : (in) length of the data to be written  
-uint8_t *In : (in) A pointer on the data to write  
-uint8_t *Out : (out) A pointer on the buffer to write to  
-uint32_t *error : (out) Address of an error code to be set  
+**parameters**  
+QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+char ***id** : (in) A pointer on a 3 characters string defining the section type  
+uint8_t **isElement** : (in) 0 when writing a file optional section, 1 when element  
+uint32_t **length** : (in) length of the data to be written  
+uint8_t ***In** : (in) A pointer on the data to write  
+uint8_t ***Out** : (out) A pointer on the buffer to write to  
+uint32_t ***error** : (out) Address of an error code to be set  
