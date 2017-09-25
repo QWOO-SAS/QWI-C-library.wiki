@@ -58,3 +58,28 @@ uint32_t **length** : (in) length of the data to be written
 uint8_t ***In** : (in) A pointer on the data to write  
 uint8_t ***Out** : (out) A pointer on the buffer to write to  
 uint32_t ***error** : (out) Address of an error code to be set  
+**Usage**  
+This function may be called before the beginning of the encoding process to write one or several File Optional section(s), and one or several times before each element encoding to write Element Optional section(s). No Optional section is mandatory to extract the image data. However, they may give important information on how to render the file. This is especially true for scripted animations (type 2) or documents (type 4).
+## 2.2 qwi_setElement
+**Purpose**  
+Sets a QWI_ELEMENT data structure, so it can be used to encode an element.  
+**Returns** 
+Nothing.  
+**Parameters**  
+QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+uint16_t **width** : (in) Element width in pixels  
+uint16_t **height** : (in) Element height in pixels  
+uint16_t **x** : (in) Element horizontal positioning offset in pixels  
+uint16_t **y** : (in) Element vertical positioning offset in pixels  
+uint8_t **planes** : (in) Element number of planes or channels (1 to 4)  
+uint8_t **subsampling** : (in) Element chroma sub-sampling once processed  
+uint8_t **colorspace** : (in) Element color space  
+uint8_t **depth** : (in) Element bit depth (8,10,12 or 14)  
+uint8_t **Q** : (in) Encoding quality parameter (from 100=lossless to 0)  
+uint8_t **Qalpha** : (in) Quality parameter for the alpha channel encoding  
+uint8_t **maxlayer** : (in) Requested top layer (-1 for auto, or 0 to 9)  
+uint8_t **predmode** : (in) Prediction mode  
+uint8_t **resiliency** : (in) Stream resiliency level to packet loss (0=none, to 2)  
+uint16_t **duration** : (in) Duration when element is a frame of an animation  
+**Usage**  
+This function shall be called once before each element encoding.  
