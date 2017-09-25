@@ -89,3 +89,146 @@ uint8_t **maxlayer** : (in) Requested top layer (-1 for auto, or 0 to 9)
 uint8_t **predmode** : (in) Prediction mode  
 uint8_t **resiliency** : (in) Stream resiliency level to packet loss (0=none, to 2)  
 uint16_t **duration** : (in) Duration when element is a frame of an animation
+## 2.3 qwi_encode
+**Purpose**  
+Encodes an element and writes it to a buffer  
+  
+**Returns**  
+Returns the total number of bytes written into the buffer  
+  
+**Usage**  
+This function shall be called once per element. It may be called several times in the case when an element is requested to be split across several files.  
+  
+**Parameters**  
+QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+uint8_t **downsample** : (in) Downsampling request  
+uint8_t **baselayer** : (in) Lowest layer to encode  
+uint8_t **toplayer** : (in) Top layer to encode  
+int16_t ****data** : (in) Address of a set of pointers on element planes data  
+uint8_t ***Out** : (out) A pointer on a buffer to write to  
+## 2.4 qwi_setFileHeader
+**Purpose**  
+Writes the QWI file header to a buffer.  
+  
+**Returns**  
+Returns the total number of bytes written into the buffer.  
+  
+**Usage**  
+This function must be used once at the end of the encoding process to write the header. It cannot be used before because some needed information is not available. For this reason, before encoding, it is necessary to reserve some bytes in the buffer or file to be delivered.  
+  
+**Parameters**  
+QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+uint8_t ***Out** : (out) A pointer on a buffer to write to  
+# 3 Decode functions
+## 3.1 qwi_getFileHeader
+**Purpose**  
+Reads a QWI file header from a buffer.  
+  
+**Returns**  
+Returns the total number of bytes read.  
+  
+**Usage**  
+This function shall be called once at the beginning of the decoding process to get the header information.  
+  
+**Parameters**  
+QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+uint8_t ***In** : (in) A pointer on a buffer to read from  
+uint32_t ***error** : (out) Address of an error code to be set  
+##3.2 qwi_findOptionalSection
+**Purpose**  
+Looks in a buffer for a particular file or element optional section.  
+  
+**Returns**  
+If found, returns the offset of the section in the buffer (invalid if not found, but length is set to 0).  
+  
+**Usage**  
+This function may be used when processing File Optional / Element Optional sections to find a particular id, and in particular one of those managed by the program.  
+  
+**Parameters**  
+QWI_ELEMENT ***element** : (in) A pointer on a QWI_ELEMENT data structure  
+char ***id** : (in) The 3 characters identifier of requested section  
+uint8_t **isElement** : (in) 0 when looking for a file optional section, 1 when element  
+uint32_t **offset** : (in) Offset of a search start point in buffer  
+uint8_t ***In** : (in) Pointer on the buffer to look in  
+uint32_t ***size** : (out) Address of the full optional section size in the buffer  
+uint32_t ***length** : (out) Address of the section extractable data length  
+## 3.3 qwi_getOptionalSection
+**Purpose**  
+Reads (and decompresses if necessary) the first (file or element) optional section from a buffer.  
+  
+**Returns**  
+Returns the data payload length.  
+**buffer Out needs to be freed (with free()) by user once processed.**  
+  
+**Usage**  
+This function shall be used to extract the data from a File or Element Optional section.  
+  
+**Parameters**  
+QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+uint8_t **nulTerminated** : (in) Request for a nul terminated string  
+uint8_t ***In** : (in) A pointer on a buffer to read from  
+uint8_t ****Out** : (out) Address of a pointer on a buffer to be allocated  
+uint32_t **length** : (out) Address of the extracted data length  
+uint32_t ***error** : (out) Address of an error code to be set  
+## 3.4 qwi_getElementHeader
+**Purpose**  
+Reads Element header from a buffer.  
+  
+**Returns**  
+Returns the total number of bytes read from the buffer.  
+  
+**Usage**  
+This function shall be used before each element decoding.  
+  
+**Parameters**  
+QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+uint8_t ***In** : (in) A pointer on a buffer to read from  
+## 3.5 qwi_decode / qwi_decode_mt
+**Purpose**  
+Decodes an element data. _mt version decodes it using multiple threads.  
+  
+**Returns**  
+Returns the number of bytes read from the buffer.  
+  
+**Usage**  
+This function shall be used once per element, or several if this element is split across several files.  
+  
+**Parameters**  
+QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+uint8_t **upscale** : (in) Upscale chroma request  
+uint8_t **baselayer** : (in) Lowest layer to decode  
+uint8_t **toplayer** : (in) Top layer to decode  
+uint8_t ***In** : (in) A pointer on a buffer to read from  
+uint16_t ****data** : (out) Address of a set of pointers on element planes data  
+void ***bitmap** : (out) Address of a bitmap output buffer (may be set to NULL)  
+uint32_t ***error** : (out) Address of an error code to be set
+## 3.6 qwi_upscale
+**Purpose**  
+Chroma upscaling function.  
+  
+**Returns**  
+Nothing.  
+  
+**Usage**  
+This function is not needed in the normal decoding process. However, it may be called to upscale the chroma, if sub-sampled, on an element which color-space is one of YUV, HSV or HSL.  
+  
+**Parameters**  
+QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+uint8_t **upscale** : (in) Upscale chroma request  
+uint16_t ****data** : (out) Address of a set of pointers on element planes data  
+uint32_t ***error** : (out) Address of an error code to be set
+##  3.7 qwi_iColorConversion
+**Purpose**  
+Color space inverse conversion & clipping function.  
+  
+**Returns**  
+Nothing.  
+  
+**Usage**  
+This function is not needed in the normal decoding process. However it may be called to create a preview of an element whom color-space is RGB, after the decoding of a given layer.  
+  
+**Parameters**  
+QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+uint8_t **toplayer** : (in) Top layer decoded  
+uint16_t ****data** : (out) Address of a set of pointers on element planes data  
+void ***bitmap** : (out) Address of a bitmap output buffer
