@@ -1,5 +1,6 @@
 # Data structures
 ## QWI_FILE
+
 Name | Type | Description
 -------------------------
 size | uint64_t | File size
