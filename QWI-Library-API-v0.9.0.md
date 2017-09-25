@@ -10,6 +10,7 @@
 |top | uint8_t | Top most layer in the file (when split)|
 |elements | uint16_t | Number of elements in the file|
 |optionals | uint32_t | Size in bytes of file optional sections|
+
 The QWI_FILE structure is updated along the encoding process to build the file header, and is used to manage the decoding process.
 ## 1.2 QWI_ELEMENT
 |Name|Type|Description|
