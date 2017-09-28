@@ -9,7 +9,7 @@
 |base | uint8_t | Lowest layer in the file (when split)|
 |top | uint8_t | Top most layer in the file (when split)|
 |elements | uint16_t | Number of elements in the file|
-|optionals | uint32_t | Size in bytes of file optional sections|
+|metadata | uint32_t | Size in bytes of file metadata sections|
 
 The QWI_FILE structure is updated along the encoding process to build the file header, and is used to manage the decoding process.
 ## 1.2 QWI_ELEMENT
@@ -17,7 +17,7 @@ The QWI_FILE structure is updated along the encoding process to build the file h
 |-----|:---:|------------|
 |file|QWI_FILE|The QWI_FILE structure the QWI_ELEMENT relates to|
 |size|uint32_t|Size in bytes of the element|
-|optionals|uint32_t|Size in bytes of element optional sections|
+|metadata|uint32_t|Size in bytes of element metadata sections|
 |idx|uint16_t|Element index in file|
 |width|uint16_t|Element width in pixels|
 |height|uint16_t|Element height in pixels|
@@ -44,21 +44,21 @@ The QWI_FILE structure is updated along the encoding process to build the file h
 QWI_ELEMENT structure is used and updated along the element encoding/decoding process. 
 The instance used to encode or decode shall be initialized with zeros before the process starts.
 # 2 Encoder functions
-## 2.1 qwi_setOptionalSection
+## 2.1 qwi_setMetadataSection
 
 **Purpose**  
-Writes a file or element optional section to the output buffer  
+Writes a file or element metadata section to the output buffer  
   
 **Returns**  
 Returns the total length in bytes of written data  
   
 **Usage**  
-This function may be called before the beginning of the encoding process to write one or several File Optional section(s), and one or several times before each element encoding to write Element Optional section(s). No Optional section is mandatory to extract the image data. However, they may give important information on how to render the file. This is especially true for scripted animations (type 2) or documents (type 4).  
+This function may be called before the beginning of the encoding process to write one or several File Metadata section(s), and one or several times before each element encoding. No Metadata section is mandatory to extract the image data. However, they may give important information on how to render the file. This is especially true for scripted animations (type 2) or documents (type 4).  
   
 **parameters**  
 QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
 char ***id** : (in) A pointer on a 3 characters string defining the section type  
-uint8_t **isElement** : (in) 0 when writing a file optional section, 1 when element  
+uint8_t **isElement** : (in) 0 when writing a file metadata section, 1 when element  
 uint32_t **length** : (in) length of the data to be written  
 uint8_t ***In** : (in) A pointer on the data to write  
 uint8_t ***Out** : (out) A pointer on the buffer to write to  
@@ -134,34 +134,34 @@ This function shall be called once at the beginning of the decoding process to g
 QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
 uint8_t ***In** : (in) A pointer on a buffer to read from  
 uint32_t ***error** : (out) Address of an error code to be set  
-##3.2 qwi_findOptionalSection
+##3.2 qwi_findMetadataSection
 **Purpose**  
-Looks in a buffer for a particular file or element optional section.  
+Looks in a buffer for a particular file or element metadata section.  
   
 **Returns**  
 If found, returns the offset of the section in the buffer (invalid if not found, but length is set to 0).  
   
 **Usage**  
-This function may be used when processing File Optional / Element Optional sections to find a particular id, and in particular one of those managed by the program.  
+This function may be used when processing File Metadata / Element Metadata sections to find a particular id, and in particular one of those managed by the program.  
   
 **Parameters**  
 QWI_ELEMENT ***element** : (in) A pointer on a QWI_ELEMENT data structure  
 char ***id** : (in) The 3 characters identifier of requested section  
-uint8_t **isElement** : (in) 0 when looking for a file optional section, 1 when element  
+uint8_t **isElement** : (in) 0 when looking for a file metadata section, 1 when element  
 uint32_t **offset** : (in) Offset of a search start point in buffer  
 uint8_t ***In** : (in) Pointer on the buffer to look in  
-uint32_t ***size** : (out) Address of the full optional section size in the buffer  
+uint32_t ***size** : (out) Address of the full metadata section size in the buffer  
 uint32_t ***length** : (out) Address of the section extractable data length  
-## 3.3 qwi_getOptionalSection
+## 3.3 qwi_getMetadataSection
 **Purpose**  
-Reads (and decompresses if necessary) the first (file or element) optional section from a buffer.  
+Reads (and decompresses if necessary) the first (file or element) metadata section from a buffer.  
   
 **Returns**  
 Returns the data payload length.  
 **buffer Out needs to be freed (with free()) by user once processed.**  
   
 **Usage**  
-This function shall be used to extract the data from a File or Element Optional section.  
+This function shall be used to extract the data from a File or Element Metadata section.  
   
 **Parameters**  
 QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
@@ -183,7 +183,7 @@ This function shall be used before each element decoding.
 **Parameters**  
 QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
 uint8_t ***In** : (in) A pointer on a buffer to read from  
-## 3.5 qwi_decode / qwi_decode_mt
+## 3.5 qwi_decode
 **Purpose**  
 Decodes an element data. _mt version decodes it using multiple threads.  
   
@@ -195,6 +195,7 @@ This function shall be used once per element, or several if this element is spli
   
 **Parameters**  
 QWI_ELEMENT ***element** : (inout) A pointer on a QWI_ELEMENT data structure  
+uint8_t **maxthreads** : (in) Maximum number of threads allowed (from 0 for no limit, to 4) 
 uint8_t **upscale** : (in) Upscale chroma request  
 uint8_t **baselayer** : (in) Lowest layer to decode  
 uint8_t **toplayer** : (in) Top layer to decode  
