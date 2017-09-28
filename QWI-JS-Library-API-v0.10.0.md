@@ -44,12 +44,14 @@ This attribute allows to display the QWI file content on an existing canvas. If 
 <qwi-div src=”myfile.qwi” canvas=”mycanvas”></qwi-div>
 ```
 ## 1.3 Attribute : ancestor
-Let’s consider that you want to get a small view of a picture, and when user clicks on it, a pop-up opens with a full size of this same picture. QWI offers the possibility to get these two (or more) views from the same file, and to load only the needed data when necessary.  The ancestor attribute makes the link between related parts.
+Let’s consider that you want to get a thumbnail of a picture, and when user clicks on it, a pop-up opens with a full size of this same picture. QWI offers the possibility to get these two (or more) views from the same file, and to load only the needed data when necessary.  The ancestor attribute makes the link between related parts.
 If the ancestor has loaded the full file, the src attribute of the new item can be omitted.
 The ancestor shall be identified by its id string.
 ```HTML
 <qwi-div id=”#1” src=”get_file.php?endw=300&name=images/mybeautifulimage.qwi”> </qwi-div>
-<qwi-div id="#2" src=”get_file.php?startw=300&name=/images/mybeautifulimage.qwi” ancestor=”#1” noautoload> </qwi-div>
+<div class="popup">
+  <qwi-div id="#2" src=”get_file.php?startw=300&name=/images/mybeautifulimage.qwi” ancestor=”#1” noautoload> </qwi-div>
+</div>
 <script>
     document.getElementById("#1").onclick = function(){
         QWI.load(document.getElementById("#2"));
