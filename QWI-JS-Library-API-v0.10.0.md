@@ -1,15 +1,13 @@
 # 1 <qwi-div> DOM object interface
 \<qwi-div\> is the html tag to be used to insert a QWI instance in an HTML page. When an image, animation or slide-show, a \<canvas\> will be added to the DOM next to the \<qwi-div\>, unless you explicitly request not to or if you define one. When a document, an \<iframe\> inside the \<qwi-div\> is created.
-The table below shows the different attributes you may set.  
+See below the different attributes you may set.  
 
-|Name|Use|
-|--|---|
-|src|Set the source|
-|canvas|Set a particular existing canvas as the rendering canvas|
-|ancestor|Set an ancestor|
-|settings|Set rendering parameters|
-|functions|Set some functions that will be called at precise moments|
-|noautoload|Avoid auto loading|
+src:        Set the source
+canvas:     Set a particular existing canvas as the rendering canvas
+ancestor:   Set an ancestor
+settings:   Set rendering parameters
+functions:  Set some functions that will be called at precise moments
+noautoload: Avoid auto loading
 
 In this chapter, we will see how to set theses attributes to exploit QWI capabilities.
 ## 1.1 Attribute : src
