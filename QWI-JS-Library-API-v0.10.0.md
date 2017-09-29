@@ -87,3 +87,20 @@ noautoload simply avoids the specific \<qwi-div\> to be automatically decoded wh
 <qwi-div id=”myqwi” src=”/images/mybeautifulimage.qwi” noautoload></qwi-div>
 <script>QWI.load(document.getElementById(“myqwi”));</script>
 ```
+# 2 Events
+The table below lists the different available events. They all are DOM level 3 standard events (mostly from media events), but note that their meaning may differ from the standard.
+
+|Name|Firing time|
+|----|-----------|
+|loadstart|Immediately after processing begins|
+|loadeddata|After whole source data reception|
+|load|When characteristics are knows (type, dimensions, frames,...)|
+|loadend|Once all decoding operations are over|
+|canplay|When waitItemsToPlay frames were decoded (animations only)|
+|progress|When a frame/image was displayed|
+|ended|When image displayed or each time last frame displayed or document rendering ended|
+|play|When playing starts (animations only)|
+|pause|When playing stops (animations only)|
+|seeked|When a seek operation was performed (animations only)|
+
+Actions may be attached to these events by usual methods. 
